@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.LearningSessionMapper">
+    <select id="selectByStudentId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.LearningSession">
+        SELECT * FROM learning_session WHERE student_id = #{studentId} ORDER BY started_at DESC
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.LearningSession">
+        INSERT INTO learning_session (student_id, subject_id, session_type, started_at, ended_at, total_questions, correct_count, accuracy_rate, created_at)
+        VALUES (#{studentId}, #{subjectId}, #{sessionType}, #{startedAt}, #{endedAt}, #{totalQuestions}, #{correctCount}, #{accuracyRate}, #{createdAt})
+    </insert>
+    
+    <update id="update" parameterType="com.hancu.student.learning.biz.entity.LearningSession">
+        UPDATE learning_session
+        SET ended_at = #{endedAt}, total_questions = #{totalQuestions}, correct_count = #{correctCount}, accuracy_rate = #{accuracyRate}
+        WHERE id = #{id}
+    </update>
+</mapper>

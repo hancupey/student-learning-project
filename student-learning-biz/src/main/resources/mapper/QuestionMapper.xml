@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.QuestionMapper">
+    <select id="selectBySubjectId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.Question">
+        SELECT * FROM question WHERE subject_id = #{subjectId} AND status = 1
+    </select>
+    
+    <select id="selectByKnowledgePointId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.Question">
+        SELECT * FROM question WHERE kp_id = #{kpId} AND status = 1
+    </select>
+    
+    <select id="selectByCondition" parameterType="map" resultType="com.hancu.student.learning.biz.entity.Question">
+        SELECT * FROM question WHERE status = 1
+        <if test="subjectId != null">
+            AND subject_id = #{subjectId}
+        </if>
+        <if test="kpId != null">
+            AND kp_id = #{kpId}
+        </if>
+        <if test="questionType != null">
+            AND question_type = #{questionType}
+        </if>
+        <if test="difficulty != null">
+            AND difficulty = #{difficulty}
+        </if>
+    </select>
+    
+    <select id="selectById" parameterType="long" resultType="com.hancu.student.learning.biz.entity.Question">
+        SELECT * FROM question WHERE id = #{id}
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.Question">
+        INSERT INTO question (subject_id, kp_id, question_type, stem, analysis, difficulty, score, source, status, created_by, created_at, updated_at)
+        VALUES (#{subjectId}, #{kpId}, #{questionType}, #{stem}, #{analysis}, #{difficulty}, #{score}, #{source}, #{status}, #{createdBy}, #{createdAt}, #{updatedAt})
+    </insert>
+    
+    <update id="update" parameterType="com.hancu.student.learning.biz.entity.Question">
+        UPDATE question
+        SET subject_id = #{subjectId}, kp_id = #{kpId}, question_type = #{questionType}, stem = #{stem}, analysis = #{analysis}, difficulty = #{difficulty}, score = #{score}, source = #{source}, status = #{status}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="long">
+        UPDATE question SET status = 0 WHERE id = #{id}
+    </delete>
+</mapper>

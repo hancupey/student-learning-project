@@ -1,0 +1,121 @@
+spring:
+  application:
+    name: student-learning
+  
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/learning-system?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: learning-admin
+    # 使用 ENC() 包裹加密后的密码，格式: ENC(加密后的密文)
+    password: ENC(AkvXti4s+7/fB7zWkMwSEs30mseCSe8F65onmYCkoqLAkfdNyFO3dH+WSbqiO+vP)
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      pool-name: StudentLearningHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+  
+  # JSON序列化配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+  # Servlet配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+  # MVC配置
+  mvc:
+    throw-exception-if-no-handler-found: true
+    static-path-pattern: /static/**
+
+  # 关闭默认静态资源映射
+  web:
+    resources:
+      add-mappings: false
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.hancu.student.learning.biz.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# 服务配置
+server:
+  port: 8080
+  servlet:
+    context-path: /study_system
+  tomcat:
+    uri-encoding: UTF-8
+    max-threads: 200
+    accept-count: 100
+
+# JWT配置
+jwt:
+  secret: student_learning_secret_key_hancu_2024
+  expiration: 86400000  # 24小时
+  header: Authorization
+  prefix: Bearer
+
+# Swagger配置
+springfox:
+  documentation:
+    enabled: true
+    auto-startup: true
+
+# 日志配置
+logging:
+  level:
+    root: info
+    com.hancu.student.learning: debug
+    org.springframework.security: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+
+# Shiro配置
+shiro:
+  filter:
+    chain:
+      # 按顺序定义拦截规则
+      definitions:
+        # 登录接口放行
+        /auth/login: anon
+        /auth/register: anon
+        # Swagger相关放行
+        /swagger-ui/**: anon
+        /swagger-ui.html: anon
+        /swagger-resources/**: anon
+        /v2/api-docs: anon
+        /v3/api-docs/**: anon
+        /webjars/**: anon
+        # 其他接口使用JWT过滤器
+        '/**': jwt
+
+# Jasypt 配置加密
+jasypt:
+  encryptor:
+    # 加密密钥 (生产环境建议通过启动参数传入: -Djasypt.encryptor.password=your-secret-key)
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:hancupey}
+    # 加密算法 (使用兼容大多数JDK的算法)
+    algorithm: PBEWITHHMACSHA512ANDAES_256
+    # IV生成器 (PBEWITHHMACSHA512ANDAES_256算法必须配置)
+    iv-generator-classname: org.jasypt.iv.RandomIvGenerator

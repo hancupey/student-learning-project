@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.QuestionOptionMapper">
+    <select id="selectByQuestionId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.QuestionOption">
+        SELECT * FROM question_option WHERE question_id = #{questionId} ORDER BY sort_no
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.QuestionOption">
+        INSERT INTO question_option (question_id, option_label, option_content, is_correct, sort_no, created_at)
+        VALUES (#{questionId}, #{optionLabel}, #{optionContent}, #{isCorrect}, #{sortNo}, #{createdAt})
+    </insert>
+    
+    <update id="update" parameterType="com.hancu.student.learning.biz.entity.QuestionOption">
+        UPDATE question_option
+        SET option_label = #{optionLabel}, option_content = #{optionContent}, is_correct = #{isCorrect}, sort_no = #{sortNo}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteByQuestionId" parameterType="long">
+        DELETE FROM question_option WHERE question_id = #{questionId}
+    </delete>
+</mapper>

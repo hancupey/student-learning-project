@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.KnowledgePointMapper">
+    <select id="selectBySubjectId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.KnowledgePoint">
+        SELECT * FROM knowledge_point WHERE subject_id = #{subjectId} ORDER BY sort_no
+    </select>
+    
+    <select id="selectByParentId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.KnowledgePoint">
+        SELECT * FROM knowledge_point WHERE parent_id = #{parentId} ORDER BY sort_no
+    </select>
+    
+    <select id="selectById" parameterType="long" resultType="com.hancu.student.learning.biz.entity.KnowledgePoint">
+        SELECT * FROM knowledge_point WHERE id = #{id}
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.KnowledgePoint">
+        INSERT INTO knowledge_point (subject_id, parent_id, kp_code, kp_name, level_no, sort_no, created_at, updated_at)
+        VALUES (#{subjectId}, #{parentId}, #{kpCode}, #{kpName}, #{levelNo}, #{sortNo}, #{createdAt}, #{updatedAt})
+    </insert>
+    
+    <update id="update" parameterType="com.hancu.student.learning.biz.entity.KnowledgePoint">
+        UPDATE knowledge_point
+        SET subject_id = #{subjectId}, parent_id = #{parentId}, kp_code = #{kpCode}, kp_name = #{kpName}, level_no = #{levelNo}, sort_no = #{sortNo}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="long">
+        DELETE FROM knowledge_point WHERE id = #{id}
+    </delete>
+</mapper>

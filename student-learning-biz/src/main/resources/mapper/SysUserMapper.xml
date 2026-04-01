@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.SysUserMapper">
+    <select id="selectByUsername" parameterType="string" resultType="com.hancu.student.learning.biz.entity.SysUser">
+        SELECT * FROM sys_user WHERE username = #{username}
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.SysUser">
+        INSERT INTO sys_user (username, password_hash, real_name, role, phone, email, status, created_at, updated_at)
+        VALUES (#{username}, #{passwordHash}, #{realName}, #{role}, #{phone}, #{email}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+    
+    <update id="update" parameterType="com.hancu.student.learning.biz.entity.SysUser">
+        UPDATE sys_user
+        SET password_hash = #{passwordHash}, real_name = #{realName}, role = #{role}, phone = #{phone}, email = #{email}, status = #{status}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+</mapper>

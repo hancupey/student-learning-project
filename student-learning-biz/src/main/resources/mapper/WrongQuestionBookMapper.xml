@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.WrongQuestionBookMapper">
+    <select id="selectByStudentId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.WrongQuestionBook">
+        SELECT * FROM wrong_question_book WHERE student_id = #{studentId} AND mastered = 0
+    </select>
+    
+    <select id="selectByStudentAndQuestion" parameterType="map" resultType="com.hancu.student.learning.biz.entity.WrongQuestionBook">
+        SELECT * FROM wrong_question_book WHERE student_id = #{studentId} AND question_id = #{questionId}
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.WrongQuestionBook">
+        INSERT INTO wrong_question_book (student_id, question_id, first_wrong_time, latest_wrong_time, wrong_count, mastered, created_at, updated_at)
+        VALUES (#{studentId}, #{questionId}, #{firstWrongTime}, #{latestWrongTime}, #{wrongCount}, #{mastered}, #{createdAt}, #{updatedAt})
+    </insert>
+    
+    <update id="update" parameterType="com.hancu.student.learning.biz.entity.WrongQuestionBook">
+        UPDATE wrong_question_book
+        SET latest_wrong_time = #{latestWrongTime}, wrong_count = #{wrongCount}, mastered = #{mastered}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+    
+    <update id="updateMastered" parameterType="map">
+        UPDATE wrong_question_book SET mastered = #{mastered} WHERE id = #{id}
+    </update>
+</mapper>

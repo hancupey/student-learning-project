@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.SubjectMapper">
+    <select id="selectAll" resultType="com.hancu.student.learning.biz.entity.Subject">
+        SELECT * FROM subject WHERE status = 1
+    </select>
+    
+    <select id="selectById" parameterType="long" resultType="com.hancu.student.learning.biz.entity.Subject">
+        SELECT * FROM subject WHERE id = #{id}
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.Subject">
+        INSERT INTO subject (subject_code, subject_name, status, created_at, updated_at)
+        VALUES (#{subjectCode}, #{subjectName}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+    
+    <update id="update" parameterType="com.hancu.student.learning.biz.entity.Subject">
+        UPDATE subject
+        SET subject_code = #{subjectCode}, subject_name = #{subjectName}, status = #{status}, updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="long">
+        UPDATE subject SET status = 0 WHERE id = #{id}
+    </delete>
+</mapper>

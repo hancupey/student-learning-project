@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hancu.student.learning.biz.mapper.PaperQuestionMapper">
+    <select id="selectByPaperId" parameterType="long" resultType="com.hancu.student.learning.biz.entity.PaperQuestion">
+        SELECT * FROM paper_question WHERE paper_id = #{paperId} ORDER BY sort_no
+    </select>
+    
+    <insert id="insert" parameterType="com.hancu.student.learning.biz.entity.PaperQuestion">
+        INSERT INTO paper_question (paper_id, question_id, score, sort_no, created_at)
+        VALUES (#{paperId}, #{questionId}, #{score}, #{sortNo}, #{createdAt})
+    </insert>
+    
+    <delete id="deleteByPaperId" parameterType="long">
+        DELETE FROM paper_question WHERE paper_id = #{paperId}
+    </delete>
+</mapper>
